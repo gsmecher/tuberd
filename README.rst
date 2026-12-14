@@ -45,9 +45,8 @@ Its main features and design principles are:
 - "Less-is-more" approach to code. For example, Tuber uses pybind11_ and C++ as
   a shim between C and Python, because the combination gives us the shortest
   and most expressive way to produce the results we want. It pairs excellently
-  with orjson_ (as a JSON interface) or cbor2_ (as a CBOR interface), which
-  efficiently serialize (for example) NumPy_ arrays created in C++ across the
-  network.
+  with cbor2_ (as a CBOR interface), which efficiently serializes (for example)
+  NumPy_ arrays created in C++ across the network.
 
 - Schema-less RPC using standard-ish protocols (HTTP 1.1, JSON, CBOR, and
   something like JSON-RPC_). Avoiding a schema allows server and client code to
@@ -100,8 +99,7 @@ Anti-goals of this Tuber server include the following:
   am mindful that every additional language or runtime reduces the project's
   accessibility to newcomers.  Perhaps pybind11_ will be eclipsed by something
   in Rust one day - for now, the ability to make casual cross-language calls is
-  essential to keeping Tuber small. (Exception: the orjson JSON library is a
-  wonderful complement to tuber and I recommend using them together!)
+  essential to keeping Tuber small.
 
 Although the Tuber server hosts an embedded Python interpreter and can expose
 embedded resources coded in ordinary Python, it is intended to expose C/C++
@@ -120,7 +118,6 @@ licensing is a stumbling block for you, please contact me at
 .. _IPython: https://ipython.org/
 .. _cpp-httplib: https://github.com/yhirose/cpp-httplib
 .. _NumPy: https://www.numpy.org
-.. _orjson: https://github.com/ijl/orjson
 .. _cbor2: https://github.com/agronholm/cbor2
 .. _JSON-RPC: https://www.jsonrpc.org/
 .. _pybind11: https://pybind11.readthedocs.io/en/stable/index.html
@@ -139,12 +136,12 @@ CPython 3.8+:
 
    pip install tuberd
 
-Optional dependencies may be installed to enable alternative encoding schemes (cbor, orjson)
+Optional dependencies may be installed to enable alternative encoding schemes (cbor)
 with and without numpy support, or the standard or asyncio-enabled client interface:
 
 .. code:: bash
 
-   pip install tuberd[client,async,cbor,numpy,orjson]
+   pip install tuberd[client,async,cbor,numpy]
 
 To run the test suite, install the development dependencies:
 

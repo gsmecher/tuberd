@@ -1,3 +1,11 @@
+Unreleased
+==========
+
+- Deprecate orjson support. The ``orjson`` extra is gone and orjson is no
+  longer installed as a development dependency; ``--json orjson`` still works
+  if orjson is installed separately, but will be removed in a future release.
+  To send NumPy arrays efficiently, use CBOR (the ``cbor`` extra) instead.
+
 v0.18.8
 =======
 
