@@ -27,6 +27,11 @@ jobs:
     - name: Pin cbor2 version (matrix)
       run: pip install "cbor2${{ matrix.cbor2 }}"
 
+    # orjson is deprecated and no longer in requirements.txt, but the
+    # test-orjson-fastpath ctest still exercises it until support is removed.
+    - name: Install orjson (deprecated, still tested)
+      run: pip install orjson
+
     - name: Install C++ dependencies
       run: |
         sudo apt-get update

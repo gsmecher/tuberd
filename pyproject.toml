@@ -28,8 +28,7 @@ client = ["requests", "requests-futures"]
 async = ["aiohttp", "requests", "requests-futures"]
 cbor = ["cbor2"]
 numpy = ["numpy"]
-orjson = ["orjson"]
-dev = ["aiohttp", "cbor2", "jsonschema", "numpy", "orjson", "pytest", "pytest-asyncio", "requests", "requests-futures"]
+dev = ["aiohttp", "cbor2", "jsonschema", "numpy", "pytest", "pytest-asyncio", "requests", "requests-futures"]
 
 [tool.setuptools_scm]
 write_to = "tuber/_version.py"
@@ -44,6 +43,9 @@ line-length = 120
 
 [tool.cibuildwheel]
 test-extras = ["dev"]
+# orjson is deprecated and no longer a dev dependency, but stays under test
+# (the --orjson run below) until support for it is removed.
+test-requires = ["orjson"]
 test-command = [
     "pytest -sv {project}/tests/test.py --import-mode append",
     "pytest -sv {project}/tests/test.py --import-mode append --orjson",
@@ -52,8 +54,8 @@ test-command = [
     "pytest -sv {project}/tests/test_keepalive.py --import-mode append",
 ]
 
-# Free-threaded builds: orjson has no free-threaded wheels yet, so install the
-# dev dependencies without it (and skip the orjson run).
+# Free-threaded builds: orjson has no free-threaded wheels yet, so leave it out
+# (test-requires here replaces the list above) and skip the orjson run.
 [[tool.cibuildwheel.overrides]]
 select = "cp3*t-*"
 test-extras = []
